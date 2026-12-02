@@ -1,5 +1,6 @@
 # Zug and The Zugs
 [CurseForge](https://www.curseforge.com/wow/addons/zug-and-the-zugs/preview)
+- `/zug` or `/zugandthezugs` opens or closes the guild window. Your guild keybind and guild menu button work too.'
 
 Zug and The Zugs adds a guild Bounty Board to the standard Guild & Communities window in WoW Forever. Select the skull icon below the built-in tabs on the right, or type `/zug`.
 
