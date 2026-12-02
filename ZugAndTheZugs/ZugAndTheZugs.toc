@@ -2,7 +2,7 @@
 ## Title: Zug and The Zugs
 ## Notes: Bounties and crafting orders inside Guild & Communities.
 ## Author: Zug and The Zugs
-## Version: 0.12.0
+## Version: 0.12.3
 ## SavedVariables: ZugAndTheZugsDB, ZUGFeaturesDB, ZugAndTheZugsBounties, ZugAndTheZugsCrafting
 ## IconTexture: Interface\Icons\INV_Misc_Food_22
 ## AllowLoadGameType: camelot
