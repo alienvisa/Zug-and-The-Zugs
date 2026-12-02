@@ -1,6 +1,6 @@
 local _, addon = ...
 ----------------------------------------------------------------------
--- EVIL Rises guild messages
+-- Zug and The Zugs guild messages
 --
 -- Every sync message is one table with named fields, sent on the guild channel under PREFIX:
 --
@@ -30,19 +30,19 @@ local _, addon = ...
 -- newer clients skip it and read the new one instead.
 ----------------------------------------------------------------------
 local comm = LibStub("AceComm-3.0")
-local codec = LibStub("EVRFeatures-LibSerialize")
+local codec = LibStub("ZUGFeatures-LibSerialize")
 local wire = LibStub("LibDeflate")
 local noop = function() end
 local logSync = addon.LogSync or noop
 local version, noteVersion = addon.Version or noop, addon.NoteVersion or noop
 
 local PROTOCOL = 2
-local PREFIX = "EVRSync2"
+local PREFIX = "ZUGSync2"
 local MAX_BYTES = 96000
 -- The old prefixes, the area names their messages map to, and their old size limits.
 local LEGACY = {
-    bounty = { prefix = "EVRBounty1", maxBytes = 32000 },
-    crafts = { prefix = "EVRCrafts1", maxBytes = 96000 },
+    bounty = { prefix = "ZUGBounty1", maxBytes = 32000 },
+    crafts = { prefix = "ZUGCrafts1", maxBytes = 96000 },
 }
 
 local Comm = { PROTOCOL = PROTOCOL, PREFIX = PREFIX, STARTUP_LEGACY = 900, LEGACY_FOR = 3600, CAPS_EVERY = 600,

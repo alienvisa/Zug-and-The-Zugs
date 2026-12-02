@@ -1,7 +1,7 @@
 local _, addon = ...
 local craft = addon.Crafting
 ----------------------------------------------------------------------
--- EVIL Rises - Professions (WoW: Forever, issue #31)
+-- Zug and The Zugs - Professions (WoW: Forever, issue #31)
 --
 -- Every member's professions, levels and recipes, by skill-line and recipe ID. The player's
 -- own come from GetProfessionInfo and, recipe by recipe, IsPlayerSpell over the static catalog

@@ -1,9 +1,9 @@
 local _, addon = ...
 local craft = addon.Crafting
 local comm = LibStub("AceComm-3.0")
-local codec = LibStub("EVRFeatures-LibSerialize")
+local codec = LibStub("ZUGFeatures-LibSerialize")
 local wire = LibStub("LibDeflate")
-local prefix = "EVRCrafts1"
+local prefix = "ZUGCrafts1"
 local callbacks = {}
 local noop = function() end
 local log, logSync = addon.Log or noop, addon.LogSync or noop
@@ -79,13 +79,13 @@ local initialized
 function craft.BindGuild()
     local guild = addon.GuildID()
     if craft.db and craft.guild==guild then return end
-    EVILRisesCrafting = EVILRisesCrafting or {}
+    ZugAndTheZugsCrafting = ZugAndTheZugsCrafting or {}
     craft.guild = guild
     log("Guild", guild and "Crafting and gear sync bound to guild %s" or "No guild: crafting and gear sync are idle", guild)
-    craft.db = guild and EVILRisesCrafting[guild] or nil
+    craft.db = guild and ZugAndTheZugsCrafting[guild] or nil
     if not craft.db then
         craft.db = {professions={},craftOrders={}}
-        if guild then EVILRisesCrafting[guild]=craft.db end
+        if guild then ZugAndTheZugsCrafting[guild]=craft.db end
     end
     local P,S,O = craft.Professions,craft.ProfSync,craft.CraftOrders
     -- The first bind's Initialize calls ask the guild a few seconds after login. Asking here

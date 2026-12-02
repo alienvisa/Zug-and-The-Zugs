@@ -9,9 +9,9 @@
 strmatch = string.match
 local function noop() end
 CreateFrame = function() return {SetScript=noop, RegisterEvent=noop} end
-dofile("EVILRises/Libs/LibStub.lua")
-dofile("EVILRises/Libs/LibSerialize.lua")
-dofile("EVILRises/Libs/LibDeflate.lua")
+dofile("ZugAndTheZugs/Libs/LibStub.lua")
+dofile("ZugAndTheZugs/Libs/LibSerialize.lua")
+dofile("ZugAndTheZugs/Libs/LibDeflate.lua")
 local STORM, CALM, LOSS, SEEDS = 240, 900, 0.2, 12
 local CURRENT = {"Debug","Version","Comm","Repair","Bounty","Sync","Crafting/Client","Crafting/ProfCatalogForever",
     "Crafting/Professions","Crafting/ProfDirectory","Crafting/ProfSync","Crafting/CraftOrders","Crafting/Sync",
@@ -42,7 +42,7 @@ local function simulate(seed)
             local packet={prefix,message,channel,c.name,to=target}
             for _,peer in ipairs(members) do
                 if peer~=c and (not target or target==peer.whisperName) then
-                    local lost=prefix=="EVRSync2" and ((lossy and chance()<LOSS) or (forced and forced(packet,peer)))
+                    local lost=prefix=="ZUGSync2" and ((lossy and chance()<LOSS) or (forced and forced(packet,peer)))
                     if not lost then peer.inbox[#peer.inbox+1]=packet end
                 end
             end
@@ -60,7 +60,7 @@ local function simulate(seed)
             LibStub=function(name) if name=="AceComm-3.0" then return comm end return LibStub(name) end,
             CreateFrame=frame,
             GetServerTime=function() return now end, UnitFullName=function() return first,"Lemon" end,
-            IsInGuild=function() return true end, GetGuildInfo=function() return "EVIL" end,
+            IsInGuild=function() return true end, GetGuildInfo=function() return "Zug and The Zugs" end,
             GetRealmName=function() return "Forever" end, C_Club={GetGuildClubId=function() return 7 end},
             C_AddOns={GetAddOnMetadata=function() return legacy and "0.9.0" or "0.10.0" end},
             GetProfessions=function() if crafter then return 1 end end,
@@ -82,8 +82,8 @@ local function simulate(seed)
             local file=f
             if legacy and OLD[f]~=nil then file=OLD[f] end
             if file then
-                local chunk=assert(loadfile("EVILRises/"..file..".lua"))
-                setfenv(chunk,env)("EVILRises",c)
+                local chunk=assert(loadfile("ZugAndTheZugs/"..file..".lua"))
+                setfenv(chunk,env)("ZugAndTheZugs",c)
             end
         end
         c.Crafting.BindGuild()

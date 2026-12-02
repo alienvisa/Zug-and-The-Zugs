@@ -15,7 +15,7 @@ PACKAGER_URL = (
     "https://raw.githubusercontent.com/BigWigsMods/packager/"
     "01e8631a69c69d7654c788d152630d5fed9e3812/release.sh"
 )
-TOC = Path("EVILRises/EVILRises.toc")
+TOC = Path("ZugAndTheZugs/ZugAndTheZugs.toc")
 
 
 @dataclass(frozen=True)
@@ -27,7 +27,7 @@ class Package:
 
     def metadata(self, tag):
         return {"releases": [{
-            "name": "EVILRises",
+            "name": "ZugAndTheZugs",
             "version": tag,
             "filename": self.archive.name,
             "nolib": False,
@@ -39,9 +39,9 @@ def validate_archive(archive, tag):
     with ZipFile(archive) as package:
         names = set(package.namelist())
         if package.testzip() or any(
-            not name.startswith("EVILRises/") or ".." in name.split("/") for name in names
+            not name.startswith("ZugAndTheZugs/") or ".." in name.split("/") for name in names
         ):
-            raise ValueError("The ZIP must contain one intact EVILRises addon folder")
+            raise ValueError("The ZIP must contain one intact ZugAndTheZugs addon folder")
         manifest = package.read(TOC.as_posix()).decode("utf-8").splitlines()
         manifest_text = "\n".join(manifest)
         if re.findall(r"^## Version: (.+)$", manifest_text, re.MULTILINE) != [tag[1:]]:
@@ -51,9 +51,9 @@ def validate_archive(archive, tag):
             raise ValueError("The packaged manifest must declare one WoW Forever interface")
         for line in manifest:
             entry = line.strip().replace("\\", "/")
-            if entry and not entry.startswith("#") and f"EVILRises/{entry}" not in names:
+            if entry and not entry.startswith("#") and f"ZugAndTheZugs/{entry}" not in names:
                 raise ValueError(f"Missing packaged file referenced by the manifest: {entry}")
-        changelogs = [name for name in names if name.startswith("EVILRises/CHANGELOG")]
+        changelogs = [name for name in names if name.startswith("ZugAndTheZugs/CHANGELOG")]
         if len(changelogs) != 1:
             raise ValueError("Expected one release changelog in the ZIP")
         changelog = package.read(changelogs[0]).decode("utf-8")
@@ -69,7 +69,7 @@ def stamp_toc(original, tag):
         original,
     )
     if replacements != 1:
-        raise ValueError("Expected one numeric version in EVILRises.toc")
+        raise ValueError("Expected one numeric version in ZugAndTheZugs.toc")
     return stamped
 
 
@@ -79,7 +79,7 @@ def build_archive(root, tag, directory):
     stamped = stamp_toc(original, tag)
     directory = directory.resolve()
     directory.mkdir(parents=True, exist_ok=True)
-    archive = directory / f"EVILRises-{tag}.zip"
+    archive = directory / f"ZugAndTheZugs-{tag}.zip"
     with tempfile.TemporaryDirectory() as temp:
         packager = Path(temp) / "release.sh"
         with urlopen(PACKAGER_URL, timeout=30) as response:
@@ -89,7 +89,7 @@ def build_archive(root, tag, directory):
             toc.write_bytes(stamped)
             result = subprocess.run(
                 ["bash", str(packager), "-d", "-g", "forever", "-r", str(directory),
-                 "-n", "EVILRises-{project-version}"],
+                 "-n", "ZugAndTheZugs-{project-version}"],
                 cwd=root, env=environment, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                 text=True, encoding="utf-8", errors="replace", timeout=120,
             )

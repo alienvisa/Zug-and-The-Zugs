@@ -1,7 +1,7 @@
 local _, addon = ...
 local craft = addon.Crafting
 ----------------------------------------------------------------------
--- EVIL Rises - Craft orders (issue #389)
+-- Zug and The Zugs - Craft orders (issue #389)
 --
 -- A member asks the guild's crafters to make an item. The order is open to everyone who knows the
 -- recipe until one accepts, or sent to one crafter (who may decline it back to everyone). The author

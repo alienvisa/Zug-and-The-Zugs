@@ -2,9 +2,9 @@
 strmatch = string.match
 local function noop() end
 CreateFrame = function() return {SetScript=noop, RegisterEvent=noop} end
-dofile("EVILRises/Libs/LibStub.lua")
-dofile("EVILRises/Libs/LibSerialize.lua")
-dofile("EVILRises/Libs/LibDeflate.lua")
+dofile("ZugAndTheZugs/Libs/LibStub.lua")
+dofile("ZugAndTheZugs/Libs/LibSerialize.lua")
+dofile("ZugAndTheZugs/Libs/LibDeflate.lua")
 local now, packets, pending, later = 2000000, {}, {}, {}
 local function client(first, surname, version, files)
     local c = {guild=7, name=first.." "..surname, printed={}, tickers={}}
@@ -18,7 +18,7 @@ local function client(first, surname, version, files)
     local env=setmetatable({
         LibStub=function(name) if name=="AceComm-3.0" then return comm end return LibStub(name) end,
         GetServerTime=function() return now end, UnitFullName=function() return first,surname end,
-        IsInGuild=function() return true end, GetGuildInfo=function() return "EVIL" end,
+        IsInGuild=function() return true end, GetGuildInfo=function() return "Zug and The Zugs" end,
         GetRealmName=function() return "Forever" end, C_Club={GetGuildClubId=function() return c.guild end},
         C_AddOns={GetAddOnMetadata=function() return version end},
         print=function(text) c.printed[#c.printed+1]=text end,
@@ -29,8 +29,8 @@ local function client(first, surname, version, files)
             end},
     },{__index=_G})
     for _,file in ipairs(files or {"Debug","Version","Comm","Repair","Bounty","Sync"}) do
-        local chunk=assert(loadfile("EVILRises/"..file..".lua"))
-        setfenv(chunk,env)("EVILRises",c)
+        local chunk=assert(loadfile("ZugAndTheZugs/"..file..".lua"))
+        setfenv(chunk,env)("ZugAndTheZugs",c)
     end
     return c
 end
@@ -79,7 +79,7 @@ assert(new.Records()[legacy.name] and #new.Records()[legacy.name].posts==1)
 -- The debug log says who runs the newer version.
 local found
 for _,line in ipairs(old.DebugLog.Lines()) do
-    if line:find("New Lemon runs EVIL Rises 0.9.0, newer than this copy (0.8.1)", 1, true) then found=true end
+    if line:find("New Lemon runs Zug and The Zugs 0.9.0, newer than this copy (0.8.1)", 1, true) then found=true end
 end
 assert(found)
 print("Update reminder: newer versions seen in sync, one reminder then every 30 minutes, forged versions and older clients passed.")

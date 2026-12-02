@@ -3,9 +3,9 @@
 -- gear sync still start at login, before the Crafting Orders tab is ever opened.
 strmatch = string.match
 local function noop() end
-dofile("EVILRises/Libs/LibStub.lua")
-dofile("EVILRises/Libs/LibSerialize.lua")
-dofile("EVILRises/Libs/LibDeflate.lua")
+dofile("ZugAndTheZugs/Libs/LibStub.lua")
+dofile("ZugAndTheZugs/Libs/LibSerialize.lua")
+dofile("ZugAndTheZugs/Libs/LibDeflate.lua")
 local UNKNOWN = { CLUBS_LOADED = true }
 local now, pending, frames = 2000000, {}, {}
 local function frame()
@@ -28,7 +28,7 @@ local env = setmetatable({
     LibStub = function(name) if name == "AceComm-3.0" then return comm end return LibStub(name) end,
     CreateFrame = frame,
     GetServerTime = function() return now end, UnitFullName = function() return "First", "Lemon" end,
-    IsInGuild = function() return true end, GetGuildInfo = function() return "EVIL" end,
+    IsInGuild = function() return true end, GetGuildInfo = function() return "Zug and The Zugs" end,
     GetRealmName = function() return "Forever" end, C_Club = { GetGuildClubId = function() return 7 end },
     C_AddOns = { GetAddOnMetadata = function() return "0.9.0" end },
     GetProfessions = function() return 1 end,
@@ -47,11 +47,11 @@ local env = setmetatable({
 for _, file in ipairs({ "Debug", "Version", "Comm", "Repair", "Bounty", "Sync", "Crafting/Client",
     "Crafting/ProfCatalogForever", "Crafting/Professions", "Crafting/ProfDirectory", "Crafting/ProfSync",
     "Crafting/CraftOrders", "Crafting/Sync", "Crafting/Page", "MemberGear" }) do
-    local path = "EVILRises/" .. file .. ".lua"
+    local path = "ZugAndTheZugs/" .. file .. ".lua"
     local exists = io.open(path)
     if exists then
         exists:close()
-        setfenv(assert(loadfile(path)), env)("EVILRises", c)
+        setfenv(assert(loadfile(path)), env)("ZugAndTheZugs", c)
     end
 end
 assert(not c.Crafting.guild, "nothing binds before login")

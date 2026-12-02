@@ -1,7 +1,7 @@
 local _, addon = ...
 local craft = addon.Crafting
 ----------------------------------------------------------------------
--- EVIL Rises - Profession sync (WoW: Forever, issue #31)
+-- Zug and The Zugs - Profession sync (WoW: Forever, issue #31)
 --
 -- The "prof" SyncService domain. A member announces a summary: rank, max, specialization
 -- and a hash of the recipe list, per profession. A guildmate whose stored hash differs asks
@@ -28,7 +28,7 @@ ProfSync.CHANGE_DELAY = 10     -- one summary for a burst of changes
 ProfSync.AGGREGATE = 3         -- requests for a line gathered before answering
 ProfSync.REASK_AFTER = 120     -- a list that never came is asked for again
 
-local serializer = LibStub("EVRFeatures-LibSerialize")
+local serializer = LibStub("ZUGFeatures-LibSerialize")
 local deflate = LibStub("LibDeflate")
 local function digest(summary)
     return string.format("%08X", deflate:Adler32(serializer:SerializeEx({stable = true}, summary)))

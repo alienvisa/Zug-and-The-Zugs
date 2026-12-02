@@ -2,9 +2,9 @@
 strmatch = string.match
 local function noop() end
 CreateFrame = function() return {SetScript=noop, RegisterEvent=noop} end
-dofile("EVILRises/Libs/LibStub.lua")
-dofile("EVILRises/Libs/LibSerialize.lua")
-dofile("EVILRises/Libs/LibDeflate.lua")
+dofile("ZugAndTheZugs/Libs/LibStub.lua")
+dofile("ZugAndTheZugs/Libs/LibSerialize.lua")
+dofile("ZugAndTheZugs/Libs/LibDeflate.lua")
 local now, packets, pending = 2000000, {}, {}
 local function client(first, surname, guild)
     local c = {guild=guild, name=first.." "..surname}
@@ -18,15 +18,15 @@ local function client(first, surname, guild)
     local env=setmetatable({
         LibStub=function(name) if name=="AceComm-3.0" then return comm end return LibStub(name) end,
         GetServerTime=function() return now end, UnitFullName=function() return first,surname end,
-        IsInGuild=function() return c.guild~=nil end, GetGuildInfo=function() return "EVIL" end,
+        IsInGuild=function() return c.guild~=nil end, GetGuildInfo=function() return "Zug and The Zugs" end,
         GetRealmName=function() return "Forever" end, C_Club={GetGuildClubId=function() return c.guild end},
         date=function() return "12:00:00" end,
         C_Timer={NewTicker=noop, After=function(delay,fn) if delay<2 then pending[#pending+1]=fn end end},
     },{__index=_G})
     c.env=env
     for _,file in ipairs({"Debug","Comm","Repair","Bounty","Sync"}) do
-        local chunk=assert(loadfile("EVILRises/"..file..".lua"))
-        setfenv(chunk,env)("EVILRises",c)
+        local chunk=assert(loadfile("ZugAndTheZugs/"..file..".lua"))
+        setfenv(chunk,env)("ZugAndTheZugs",c)
     end
     return c
 end

@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: evil-rises-release
+  group: zug-and-the-zugs-release
   queue: max
 
 jobs:
@@ -18,6 +18,7 @@ jobs:
   deploy:
     name: Publish stable WoW Forever release
     needs: checks
+    if: vars.CF_PROJECT_ID != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -102,7 +103,7 @@ jobs:
         with:
           branch: automation/sync-toc
           base: main
-          add-paths: EVILRises/EVILRises.toc
+          add-paths: ZugAndTheZugs/ZugAndTheZugs.toc
           title: "chore(release): sync TOC to ${{ needs.deploy.outputs.tag }}"
           commit-message: "chore(release): sync TOC to ${{ needs.deploy.outputs.tag }}"
-          body: Update the source TOC to match the published EVIL Rises release.
+          body: Update the source TOC to match the published Zug and The Zugs release.

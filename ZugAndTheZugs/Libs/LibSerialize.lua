@@ -568,11 +568,11 @@ The type byte uses the following formats to implement the above:
 [Writer protocol]: #writer-protocol
 END_README --]]
 
--- EVIL Rises: registered under a name of its own (issue #87). LibStub gives every addon the highest
+-- Zug and The Zugs: registered under a name of its own (issue #87). LibStub gives every addon the highest
 -- minor of a shared name, so another addon's copy replaced this one, and DBM-Core's minor 6 starts
 -- its number writer with `1 / num`, which raises on WoW: Forever for every 0. Do not rename it
 -- back, and check any newer copy for division by a variable or by zero (tools/libserialize-private.lua).
-local MAJOR, MINOR = "EVRFeatures-LibSerialize", 5
+local MAJOR, MINOR = "ZUGFeatures-LibSerialize", 5
 local LibSerialize
 if LibStub then
     LibSerialize = LibStub:NewLibrary(MAJOR, MINOR)

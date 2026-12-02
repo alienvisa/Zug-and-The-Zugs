@@ -1,10 +1,10 @@
-# EVIL Rises
+# Zug and The Zugs
 
-EVIL Rises adds a guild Bounty Board to the standard Guild & Communities window in WoW Forever. Select the skull icon below the built-in tabs on the right, or type `/evil`.
+Zug and The Zugs adds a guild Bounty Board to the standard Guild & Communities window in WoW Forever. Select the skull icon below the built-in tabs on the right, or type `/zug`.
 
 Choose **Post a bounty** and enter a character name, use your current target, or right-click a player portrait and choose **Create bounty**. Choose a faction, select **Kill on sight**, **Camp**, or both, and set the gold, silver, and copper reward. Add a reason if you want guildmates to know the story.
 
-Whisper the poster to agree on completion and payment. Posters withdraw their own listings once settled. Open listings expire seven days after posting. Guildmates running this generation of EVIL Rises exchange updates automatically.
+Whisper the poster to agree on completion and payment. Posters withdraw their own listings once settled. Open listings expire seven days after posting. Guildmates running this generation of Zug and The Zugs exchange updates automatically.
 
 ## Crafting Orders
 
@@ -14,11 +14,11 @@ Under **Orders**, switch between your requests, orders assigned to you, and open
 
 ## Member profiles
 
-Left-click a guildmate in the member list to open their native details card and attached gear flyout. Hover over an equipped slot for its item tooltip or drag the model to rotate it. A visible character uses their live appearance. Away or offline members can show a model dressed from their last shared equipment. Profession ranks appear when available. Version 0.5.7 shares each character�s carried gold, silver, and copper with guildmates running EVIL Rises. The flyout shows their last shared balance while offline. Use **Hide gear & professions** beneath the card to collapse the flyout.
+Left-click a guildmate in the member list to open their native details card and attached gear flyout. Hover over an equipped slot for its item tooltip or drag the model to rotate it. A visible character uses their live appearance. Away or offline members can show a model dressed from their last shared equipment. Profession ranks appear when available. Version 0.5.7 shares each character�s carried gold, silver, and copper with guildmates running Zug and The Zugs. The flyout shows their last shared balance while offline. Use **Hide gear & professions** beneath the card to collapse the flyout.
 
 ## Install
 
-Extract the release ZIP into `World of Warcraft/_forever_/Interface/AddOns/` and reload the interface. When upgrading manually, replace the old `EVILRises` addon folder. Existing saved variables can stay in place. Use `/evil version` to check the installed version.
+Extract the release ZIP into `World of Warcraft/_forever_/Interface/AddOns/` and reload the interface. When upgrading manually, replace the old `ZugAndTheZugs` addon folder. Existing saved variables can stay in place. Use `/zug version` to check the installed version.
 ## Raid night and guild business
 
 - **Chat** opens guild chat. Members who can read officer chat get a second channel there. A filled gold roster crown marks the guild master, and a gold outline marks ranks with officer permissions.
@@ -26,23 +26,23 @@ Extract the release ZIP into `World of Warcraft/_forever_/Interface/AddOns/` and
 - **Alliances** holds guild pacts, allied bulletins, and chat.
 - **Recruitment** and **Leadership** give officers tools for trials, ranks, officer notes, and the audit log. Available actions depend on guild permissions.
 
-Guildmates running EVIL Rises sync automatically at login, every 60 seconds, and when they open the guild window. If you missed a bounty or its withdrawal while offline, your board can catch up when the author is back online.
+Guildmates running Zug and The Zugs sync automatically at login, every 60 seconds, and when they open the guild window. If you missed a bounty or its withdrawal while offline, your board can catch up when the author is back online.
 
-If a guildmate runs a newer version of EVIL Rises than you, a reminder to update appears in your chat window, then again every 30 minutes until you update. Only you see it.
+If a guildmate runs a newer version of Zug and The Zugs than you, a reminder to update appears in your chat window, then again every 30 minutes until you update. Only you see it.
 
 ## Commands and options
 
-- `/evil` or `/evilrises` opens or closes the guild window. Your guild keybind and guild menu button work too.
-- `/evil version` shows the installed addon version.
-- `/evil debug` opens or closes the debug log. It lists the addon's last 500 events since login: sync messages sent and received, messages it ignored and why, and actions such as posting a bounty or accepting a craft order. Tick **Sync only** to see just the sync traffic, choose **Copy log** and press Ctrl+C to copy it into a bug report, or choose **Pause** to stop recording.
+- `/zug` or `/zugandthezugs` opens or closes the guild window. Your guild keybind and guild menu button work too.
+- `/zug version` shows the installed addon version.
+- `/zug debug` opens or closes the debug log. It lists the addon's last 500 events since login: sync messages sent and received, messages it ignored and why, and actions such as posting a bounty or accepting a craft order. Tick **Sync only** to see just the sync traffic, choose **Copy log** and press Ctrl+C to copy it into a bug report, or choose **Pause** to stop recording.
 
 ## Download and install
 
-[Download the EVIL Rises ZIP from GitHub Releases](https://github.com/alienvisa/EVIL-Rises/releases/latest). With the game closed, unzip the download and copy the `EVILRises` folder into `World of Warcraft/_forever_/Interface/AddOns/`. Check that `AddOns/EVILRises/EVILRises.toc` is in place, then enable **EVIL Rises** in the character screen's AddOns list.
+[Download the Zug and The Zugs ZIP from GitHub Releases](https://github.com/alienvisa/Zug-and-The-Zugs/releases/latest). With the game closed, unzip the download and copy the `ZugAndTheZugs` folder into `World of Warcraft/_forever_/Interface/AddOns/`. Check that `AddOns/ZugAndTheZugs/ZugAndTheZugs.toc` is in place, then enable **Zug and The Zugs** in the character screen's AddOns list.
 
-Found a bug or have an idea for the guild? [Open an issue on GitHub](https://github.com/alienvisa/EVIL-Rises/issues).
+Found a bug or have an idea for the guild? [Open an issue on GitHub](https://github.com/alienvisa/Zug-and-The-Zugs/issues).
 
-*Stay ticklin and stay evil.*
+*Stay zuggin and zug zug.*
 
 ## Contributing and releases
 
@@ -72,7 +72,7 @@ including ordinary commit titles, default to patch. The largest bump applies if
 several commits accumulated since the last release.
 
 After publishing, GitHub Actions opens or updates a PR to sync the version in
-`EVILRises/EVILRises.toc`. Enable **Allow GitHub Actions to create and approve pull
+`ZugAndTheZugs/ZugAndTheZugs.toc`. Enable **Allow GitHub Actions to create and approve pull
 requests** in **Settings → Actions → General**. Approve the bot PR's CI run if
 GitHub requires it, then merge the PR with its original title. A merge that only
 syncs the TOC version does not publish another release.

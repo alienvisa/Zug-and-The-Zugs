@@ -1,6 +1,6 @@
 local _, addon = ...
 ----------------------------------------------------------------------
--- EVIL Rises - the shared repair loop
+-- Zug and The Zugs - the shared repair loop
 --
 -- Every sync area heals the same way: a member's summary says what it holds, a guildmate whose
 -- copy differs asks for those entries, and the holder answers. A lost summary, request or

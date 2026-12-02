@@ -27,13 +27,13 @@ end
 local function records()
     local id = board.GuildID()
     if not id then return end
-    EVILRisesBounties = EVILRisesBounties or {}
-    local data = EVILRisesBounties[id]
-    if not data then data = {}; EVILRisesBounties[id] = data end
+    ZugAndTheZugsBounties = ZugAndTheZugsBounties or {}
+    local data = ZugAndTheZugsBounties[id]
+    if not data then data = {}; ZugAndTheZugsBounties[id] = data end
     local guild = GetGuildInfo("player")
     if guild and not data.imported then
         local realm = GetRealmName() or ""
-        local legacy = EVRFeaturesDB and EVRFeaturesDB[guild .. "-" .. realm]
+        local legacy = ZUGFeaturesDB and ZUGFeaturesDB[guild .. "-" .. realm]
         for author, sheet in pairs(legacy and legacy.bounties or {}) do
             local suffix = "-" .. realm
             local name = realm ~= "" and author:sub(-#suffix) == suffix and author:sub(1,-#suffix-1) or author

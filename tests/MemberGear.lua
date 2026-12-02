@@ -23,9 +23,9 @@ function CreateFrame(kind)
     if kind=="PlayerModel" then model=f end
     return f
 end
-assert(loadfile("EVILRises/Repair.lua"))("EVILRises",addon)
-assert(loadfile("EVILRises/MemberGear.lua"))("EVILRises",addon)
-assert(loadfile("EVILRises/MemberFlyout.lua"))
+assert(loadfile("ZugAndTheZugs/Repair.lua"))("ZugAndTheZugs",addon)
+assert(loadfile("ZugAndTheZugs/MemberGear.lua"))("ZugAndTheZugs",addon)
+assert(loadfile("ZugAndTheZugs/MemberFlyout.lua"))
 local p=addon.Profile
 p.Request("Self Lemon")
 -- The model is still loading: the first snapshot has no appearance yet.

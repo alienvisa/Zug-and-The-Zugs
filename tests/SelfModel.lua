@@ -52,7 +52,7 @@ local addon={Crafting={Compat={IsSecret=function() return false end},BindGuild=n
     Professions={Get=noop},ProfCatalog={professions={}}},Profile={Get=noop,Request=noop},
     Log=function(cat,fmt,...) logged[#logged+1]="["..cat.."]  "..string.format(fmt,...) end}
 local function wasLogged(pattern) for _,l in ipairs(logged) do if l:find(pattern) then return true end end end
-assert(loadfile("EVILRises/Bounty.lua"))("EVILRises",addon)
+assert(loadfile("ZugAndTheZugs/Bounty.lua"))("ZugAndTheZugs",addon)
 local units={player={"Sticky","Tickle"}}
 function UnitFullName(unit) local u=units[unit] if u then return u[1],u[2] end end
 function UnitIsPlayer(unit) return units[unit]~=nil end
@@ -61,7 +61,7 @@ function UnitIsVisible(unit) return not hidden[unit] end
 UnitGUID=function() return nil end
 IsInRaid=function() return false end
 GetNumGroupMembers=function() return 0 end
-assert(loadfile("EVILRises/MemberFlyout.lua"))("EVILRises",addon)
+assert(loadfile("ZugAndTheZugs/MemberFlyout.lua"))("ZugAndTheZugs",addon)
 listener.scripts.OnEvent(nil,"ADDON_LOADED")
 assert(model.visible and model.unit=="player" and model.dressed and model.camera==0)
 card.info={name="Sticky Lemon"}

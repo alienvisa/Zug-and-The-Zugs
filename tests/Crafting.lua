@@ -2,9 +2,9 @@
 strmatch = string.match
 local function noop() end
 CreateFrame = function() return {SetScript=noop, RegisterEvent=noop} end
-dofile("EVILRises/Libs/LibStub.lua")
-dofile("EVILRises/Libs/LibSerialize.lua")
-dofile("EVILRises/Libs/LibDeflate.lua")
+dofile("ZugAndTheZugs/Libs/LibStub.lua")
+dofile("ZugAndTheZugs/Libs/LibSerialize.lua")
+dofile("ZugAndTheZugs/Libs/LibDeflate.lua")
 local now, packets, pending = 2000000, {}, {}
 local function client(first, surname)
     local c = {guild=7, name=first.." "..surname}
@@ -18,7 +18,7 @@ local function client(first, surname)
     local env=setmetatable({
         LibStub=function(name) if name=="AceComm-3.0" then return comm end return LibStub(name) end,
         GetServerTime=function() return now end, UnitFullName=function() return first,surname end,
-        IsInGuild=function() return c.guild~=nil end, GetGuildInfo=function() return "EVIL" end,
+        IsInGuild=function() return c.guild~=nil end, GetGuildInfo=function() return "Zug and The Zugs" end,
         GetRealmName=function() return "Forever" end, C_Club={GetGuildClubId=function() return c.guild end},
         GetProfessions=function() if first=="Second" then return 1 end end,
         GetProfessionInfo=function() return "Alchemy",nil,150,150,nil,nil,171 end,
@@ -30,8 +30,8 @@ local function client(first, surname)
     },{__index=_G})
     c.env=env
     for _,file in ipairs({"Debug","Comm","Repair","Bounty","Crafting/Client","Crafting/ProfCatalogForever","Crafting/Professions","Crafting/ProfDirectory","Crafting/ProfSync","Crafting/CraftOrders","Crafting/Sync","Crafting/Page"}) do
-        local chunk=assert(loadfile("EVILRises/"..file..".lua"))
-        setfenv(chunk,env)("EVILRises",c)
+        local chunk=assert(loadfile("ZugAndTheZugs/"..file..".lua"))
+        setfenv(chunk,env)("ZugAndTheZugs",c)
     end
     c.Crafting.BindGuild()
     return c

@@ -13,7 +13,7 @@ function Compat.TradePartner()
     if first then return last and last ~= "" and first .. " " .. last or first end
 end
 function craft:SafeCall(fn,...) return securecallfunction(fn,...) end
-function craft:Print(msg) print("EVIL Rises - " .. msg) end
+function craft:Print(msg) print("Zug and The Zugs - " .. msg) end
 function craft:RealmName() return GetRealmName() end
 function craft.Finite(v)
     local n=tonumber(v)

@@ -55,7 +55,7 @@ C_Club={GetGuildClubId=function() return 5 end}
 SlashCmdList={}
 COMMUNITIES_FRAME_DISPLAY_MODES={GUILD_INFO="info",MINIMIZED="min"}
 RightSideTabMixin={OnClick=noop}
-assert(loadfile("EVILRises/GuildWindow.lua"))("EVILRises",b)
+assert(loadfile("ZugAndTheZugs/GuildWindow.lua"))("ZugAndTheZugs",b)
 local h=frame()
 CommunitiesFrame=h
 for _,key in ipairs({"GuildDetailsFrame","GuildLogButton","CommunitiesControlFrame","CommunitiesList","ChatTab","RosterTab","GuildBenefitsTab","GuildInfoTab","GuildPreferredPlaySettingsTab"}) do h[key]=frame(h) end

@@ -1,10 +1,10 @@
 local _, addon = ...
 ----------------------------------------------------------------------
--- EVIL Rises debug log
+-- Zug and The Zugs debug log
 --
 -- The last LIMIT addon events, kept from login so the window shows what happened before it
 -- opened. Sync traffic is tagged In (from a guildmate), Out (sent to the guild) or Drop (a
--- message this client ignored, and why). /evil debug opens the window.
+-- message this client ignored, and why). /zug debug opens the window.
 --
 --   addon.Log(category, format, ...)                 an addon event
 --   addon.LogSync("in"|"out"|"drop", category, format, ...)   a sync message
@@ -98,10 +98,10 @@ function debug.Clear()
 end
 
 local function report()
-    local version = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("EVILRises", "Version") or "?"
+    local version = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("ZugAndTheZugs", "Version") or "?"
     local game, build = GetBuildInfo()
     local lines = debug.Lines()
-    table.insert(lines, 1, string.format("EVIL Rises %s  ·  WoW %s (%s)", version, tostring(game), tostring(build)))
+    table.insert(lines, 1, string.format("Zug and The Zugs %s  ·  WoW %s (%s)", version, tostring(game), tostring(build)))
     return table.concat(lines, "\n")
 end
 
@@ -135,7 +135,7 @@ local function button(text, width)
 end
 
 local function build()
-    frame = CreateFrame("Frame", "EVILRisesDebugWindow", UIParent, "BackdropTemplate")
+    frame = CreateFrame("Frame", "ZugAndTheZugsDebugWindow", UIParent, "BackdropTemplate")
     frame:Hide()
     frame:SetFrameStrata("DIALOG")
     frame:SetSize(680, 380)
@@ -153,7 +153,7 @@ local function build()
 
     local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     title:SetPoint("TOPLEFT", 14, -12)
-    title:SetText("EVIL Rises debug log")
+    title:SetText("Zug and The Zugs debug log")
     local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", -2, -2)
     status = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -221,7 +221,7 @@ local function build()
         replay()
         updateStatus()
     end)
-    table.insert(UISpecialFrames, "EVILRisesDebugWindow")
+    table.insert(UISpecialFrames, "ZugAndTheZugsDebugWindow")
 end
 
 function debug.Toggle()
@@ -232,6 +232,6 @@ end
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
 events:SetScript("OnEvent", function()
-    local version = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("EVILRises", "Version")
-    addon.Log("Addon", "EVIL Rises %s loaded", version or "?")
+    local version = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("ZugAndTheZugs", "Version")
+    addon.Log("Addon", "Zug and The Zugs %s loaded", version or "?")
 end)

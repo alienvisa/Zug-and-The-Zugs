@@ -1,6 +1,6 @@
 local _, addon = ...
 ----------------------------------------------------------------------
--- EVIL Rises update reminder
+-- Zug and The Zugs update reminder
 --
 -- Every sync message carries the sender's addon version. When a guildmate runs a newer
 -- version than this copy, the player sees a reminder in their chat frame FIRST_DELAY seconds
@@ -31,7 +31,7 @@ local own
 -- This copy's version from the TOC, or nil when the client does not say.
 function addon.Version()
     if own == nil then
-        own = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("EVILRises", "Version") or false
+        own = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("ZugAndTheZugs", "Version") or false
     end
     return own or nil
 end
@@ -40,7 +40,7 @@ local latest, started
 local function remind()
     local mine, seen = parse(addon.Version()), parse(latest)
     if not (mine and seen and newer(seen, mine)) then return end
-    print(string.format("|cffffd100EVIL Rises:|r version %s is out, and you have %s. Update to get the latest features and fixes.",
+    print(string.format("|cffffd100Zug and The Zugs:|r version %s is out, and you have %s. Update to get the latest features and fixes.",
         latest, addon.Version()))
     log("Version", "Reminded the player: %s is out, this copy is %s", latest, addon.Version())
 end
@@ -51,7 +51,7 @@ function addon.NoteVersion(sender, version)
     if not (seen and mine and newer(seen, mine)) then return end
     if latest and not newer(seen, parse(latest)) then return end
     latest = version
-    log("Version", "%s runs EVIL Rises %s, newer than this copy (%s)", tostring(sender), version, addon.Version())
+    log("Version", "%s runs Zug and The Zugs %s, newer than this copy (%s)", tostring(sender), version, addon.Version())
     if not started then
         started = true
         C_Timer.After(FIRST_DELAY, function()

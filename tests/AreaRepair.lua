@@ -4,10 +4,10 @@
 strmatch = string.match
 local function noop() end
 CreateFrame = function() return {SetScript=noop, RegisterEvent=noop} end
-dofile("EVILRises/Libs/LibStub.lua")
-dofile("EVILRises/Libs/LibSerialize.lua")
-dofile("EVILRises/Libs/LibDeflate.lua")
-local codec, wire = LibStub("EVRFeatures-LibSerialize"), LibStub("LibDeflate")
+dofile("ZugAndTheZugs/Libs/LibStub.lua")
+dofile("ZugAndTheZugs/Libs/LibSerialize.lua")
+dofile("ZugAndTheZugs/Libs/LibDeflate.lua")
+local codec, wire = LibStub("ZUGFeatures-LibSerialize"), LibStub("LibDeflate")
 local now, packets, pending = 2000000, {}, {}
 local FILES = {"Debug","Version","Comm","Repair","Bounty","Sync","Crafting/Client","Crafting/ProfCatalogForever",
     "Crafting/Professions","Crafting/ProfDirectory","Crafting/ProfSync","Crafting/CraftOrders","Crafting/Sync",
@@ -34,7 +34,7 @@ local function client(first, surname)
         LibStub=function(name) if name=="AceComm-3.0" then return comm end return LibStub(name) end,
         CreateFrame=frame,
         GetServerTime=function() return now end, UnitFullName=function() return first,surname end,
-        IsInGuild=function() return true end, GetGuildInfo=function() return "EVIL" end,
+        IsInGuild=function() return true end, GetGuildInfo=function() return "Zug and The Zugs" end,
         GetRealmName=function() return "Forever" end, C_Club={GetGuildClubId=function() return c.guild end},
         C_AddOns={GetAddOnMetadata=function() return "0.10.0" end},
         GetProfessions=function() if first=="Second" then return 1 end end,
@@ -52,8 +52,8 @@ local function client(first, surname)
             After=function(delay,fn) pending[#pending+1]={at=now+delay,fn=fn} end},
     },{__index=_G})
     for _,file in ipairs(FILES) do
-        local chunk=assert(loadfile("EVILRises/"..file..".lua"))
-        setfenv(chunk,env)("EVILRises",c)
+        local chunk=assert(loadfile("ZugAndTheZugs/"..file..".lua"))
+        setfenv(chunk,env)("ZugAndTheZugs",c)
     end
     c.Crafting.BindGuild()
     return c
@@ -61,7 +61,7 @@ end
 local a,b,c=client("First","Lemon"),client("Second","Lemon"),client("Third","Lemon")
 local everyone={a,b,c}
 local function decoded(packet)
-    if packet[1]~="EVRSync2" then return nil end
+    if packet[1]~="ZUGSync2" then return nil end
     local ok,m=codec:Deserialize(wire:DecodeForWoWAddonChannel(packet[2]))
     return ok and m or nil
 end
@@ -217,12 +217,12 @@ assert(logged(a,"bounced, sent on the guild channel")==1)
 -- A whisper is read only from a member heard on the guild channel.
 local stranger=wire:EncodeForWoWAddonChannel(codec:Serialize({v=2,g="7",d="bounty",a="hello",p=false}))
 a.roster={"Second-Lemon"}
-a.receive("EVRSync2",stranger,"WHISPER","Stranger Lemon")
+a.receive("ZUGSync2",stranger,"WHISPER","Stranger Lemon")
 assert(logged(a,"whisper from Stranger Lemon  ·  not heard in the guild")==1)
 -- At login a guildmate may whisper an answer before this copy hears them on the guild channel:
 -- one on the guild roster is read.
 a.roster={"Second-Lemon","Stranger-Lemon"}
-a.receive("EVRSync2",stranger,"WHISPER","Stranger Lemon")
+a.receive("ZUGSync2",stranger,"WHISPER","Stranger Lemon")
 assert(logged(a,"%[Bounty In%]  hello %(asks for revisions%) from Stranger Lemon")==1)
 assert(logged(a,"whisper from Stranger Lemon  ·  not heard in the guild")==1)
 a.roster={}

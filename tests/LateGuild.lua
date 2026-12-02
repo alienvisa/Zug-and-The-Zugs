@@ -4,10 +4,10 @@
 -- arrives first, which is read, not dropped as from another guild.
 strmatch = string.match
 local function noop() end
-dofile("EVILRises/Libs/LibStub.lua")
-dofile("EVILRises/Libs/LibSerialize.lua")
-dofile("EVILRises/Libs/LibDeflate.lua")
-local codec, wire = LibStub("EVRFeatures-LibSerialize"), LibStub("LibDeflate")
+dofile("ZugAndTheZugs/Libs/LibStub.lua")
+dofile("ZugAndTheZugs/Libs/LibSerialize.lua")
+dofile("ZugAndTheZugs/Libs/LibDeflate.lua")
+local codec, wire = LibStub("ZUGFeatures-LibSerialize"), LibStub("LibDeflate")
 
 local function boot()
     local s = { now = 2000000, pending = {}, frames = {}, handlers = {}, club = nil }
@@ -31,7 +31,7 @@ local function boot()
         LibStub = function(name) if name == "AceComm-3.0" then return comm end return LibStub(name) end,
         CreateFrame = frame,
         GetServerTime = function() return s.now end, UnitFullName = function() return "First", "Lemon" end,
-        IsInGuild = function() return true end, GetGuildInfo = function() return "EVIL" end,
+        IsInGuild = function() return true end, GetGuildInfo = function() return "Zug and The Zugs" end,
         GetRealmName = function() return "Forever" end, C_Club = { GetGuildClubId = function() return s.club end },
         C_AddOns = { GetAddOnMetadata = function() return "0.10.0" end },
         GetProfessions = function() return 1 end,
@@ -49,7 +49,7 @@ local function boot()
     for _, file in ipairs({ "Debug", "Version", "Comm", "Repair", "Bounty", "Sync", "Crafting/Client",
         "Crafting/ProfCatalogForever", "Crafting/Professions", "Crafting/ProfDirectory", "Crafting/ProfSync",
         "Crafting/CraftOrders", "Crafting/Sync", "Crafting/Page", "MemberGear" }) do
-        setfenv(assert(loadfile("EVILRises/" .. file .. ".lua")), env)("EVILRises", s.c)
+        setfenv(assert(loadfile("ZugAndTheZugs/" .. file .. ".lua")), env)("ZugAndTheZugs", s.c)
     end
     for _, event in ipairs({ "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD" }) do
         for _, f in ipairs(s.frames) do
@@ -96,7 +96,7 @@ assert(#a.pending <= before)
 local b = boot()
 b.club = 7
 local message = wire:EncodeForWoWAddonChannel(codec:Serialize({ v = 2, g = "7", d = "prof", a = "ask", p = {}, ver = "0.10.0" }))
-b.handlers.EVRSync2("EVRSync2", message, "GUILD", "Second Lemon")
+b.handlers.ZUGSync2("ZUGSync2", message, "GUILD", "Second Lemon")
 assert(b.c.Crafting.guild == "7", "bound by the message")
 assert(b.logged("another guild") == 0)
 assert(b.logged("%[Craft In%]  Professions ask from Second Lemon") == 1)

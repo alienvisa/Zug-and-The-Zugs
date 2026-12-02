@@ -1,8 +1,8 @@
 local _, board = ...
 local comm = LibStub("AceComm-3.0")
-local codec = LibStub("EVRFeatures-LibSerialize")
+local codec = LibStub("ZUGFeatures-LibSerialize")
 local wire = LibStub("LibDeflate")
-local prefix = "EVRBounty1"
+local prefix = "ZUGBounty1"
 local noop = function() end
 local log, logSync = board.Log or noop, board.LogSync or noop
 local version, noteVersion = board.Version or noop, board.NoteVersion or noop

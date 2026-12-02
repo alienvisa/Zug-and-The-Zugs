@@ -1,7 +1,7 @@
 local _, addon = ...
 local craft = addon.Crafting
 ----------------------------------------------------------------------
--- EVIL Rises - Profession directory (WoW: Forever, issue #33)
+-- Zug and The Zugs - Profession directory (WoW: Forever, issue #33)
 --
 -- What the Professions panel and the item tooltips read: the static catalog crossed with
 -- every member's professions (craft.Professions). Reads only; nothing here writes the

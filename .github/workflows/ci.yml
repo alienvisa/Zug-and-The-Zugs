@@ -29,7 +29,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.1
-          find EVILRises -name '*.lua' -exec luac5.1 -p {} +
+          find ZugAndTheZugs -name '*.lua' -exec luac5.1 -p {} +
           lua5.1 tests/GuildSync.lua
 
       - name: Test release versioning and publication recovery

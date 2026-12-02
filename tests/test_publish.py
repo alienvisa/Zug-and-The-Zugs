@@ -17,7 +17,7 @@ class PublishTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.directory = Path(temp.name)
-        self.archive = self.directory / "EVILRises-v0.4.5.zip"
+        self.archive = self.directory / "ZugAndTheZugs-v0.4.5.zip"
         self.archive.write_bytes(b"release bytes")
         self.identity = {
             "version": "v0.4.5",

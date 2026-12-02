@@ -94,15 +94,15 @@ function craft.BindGuild()
         end)
     end
     if craft.db and craft.guild==guild then return end
-    EVILRisesCrafting = EVILRisesCrafting or {}
+    ZugAndTheZugsCrafting = ZugAndTheZugsCrafting or {}
     craft.guild = guild
     log("Guild", guild and "Crafting and gear sync bound to guild %s"
         or waiting and "Guild not loaded yet: crafting and gear sync wait for it"
         or "No guild: crafting and gear sync are idle", guild)
-    craft.db = guild and EVILRisesCrafting[guild] or nil
+    craft.db = guild and ZugAndTheZugsCrafting[guild] or nil
     if not craft.db then
         craft.db = {professions={},craftOrders={}}
-        if guild then EVILRisesCrafting[guild]=craft.db end
+        if guild then ZugAndTheZugsCrafting[guild]=craft.db end
     end
     local P,S,O = craft.Professions,craft.ProfSync,craft.CraftOrders
     -- The first bind's Initialize calls ask the guild a few seconds after login. Asking here

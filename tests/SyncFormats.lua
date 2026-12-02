@@ -3,10 +3,10 @@
 strmatch = string.match
 local function noop() end
 CreateFrame = function() return {SetScript=noop, RegisterEvent=noop} end
-dofile("EVILRises/Libs/LibStub.lua")
-dofile("EVILRises/Libs/LibSerialize.lua")
-dofile("EVILRises/Libs/LibDeflate.lua")
-local codec, wire = LibStub("EVRFeatures-LibSerialize"), LibStub("LibDeflate")
+dofile("ZugAndTheZugs/Libs/LibStub.lua")
+dofile("ZugAndTheZugs/Libs/LibSerialize.lua")
+dofile("ZugAndTheZugs/Libs/LibDeflate.lua")
+local codec, wire = LibStub("ZUGFeatures-LibSerialize"), LibStub("LibDeflate")
 local now, packets, pending = 2000000, {}, {}
 -- A 0.9.0 client is today's files with the sync files that changed since swapped for their
 -- 0.9.0 copies in tests/legacy.
@@ -34,7 +34,7 @@ local function client(first, surname, legacy)
     local env=setmetatable({
         LibStub=function(name) if name=="AceComm-3.0" then return comm end return LibStub(name) end,
         GetServerTime=function() return now end, UnitFullName=function() return first,surname end,
-        IsInGuild=function() return c.guild~=nil end, GetGuildInfo=function() return "EVIL" end,
+        IsInGuild=function() return c.guild~=nil end, GetGuildInfo=function() return "Zug and The Zugs" end,
         GetRealmName=function() return "Forever" end, C_Club={GetGuildClubId=function() return c.guild end},
         C_AddOns={GetAddOnMetadata=function() return legacy and "0.9.0" or "0.10.0" end},
         GetProfessions=function() if first=="Second" then return 1 end end,
@@ -47,8 +47,8 @@ local function client(first, surname, legacy)
     },{__index=_G})
     c.env=env
     for _,file in ipairs(files(legacy)) do
-        local chunk=assert(loadfile("EVILRises/"..file..".lua"))
-        setfenv(chunk,env)("EVILRises",c)
+        local chunk=assert(loadfile("ZugAndTheZugs/"..file..".lua"))
+        setfenv(chunk,env)("ZugAndTheZugs",c)
     end
     c.Crafting.BindGuild()
     return c
@@ -84,7 +84,7 @@ deliver()
 
 -- Bounties travel both ways between the formats, and a new client reads each message once.
 assert(not a:Post("Target One",100,"","kos","Horde",""))
-assert(sentBy(a,"EVRSync2")==1 and sentBy(a,"EVRBounty1")==1)
+assert(sentBy(a,"ZUGSync2")==1 and sentBy(a,"ZUGBounty1")==1)
 deliver()
 assert(#l.Records()[a.name].posts==1 and #b.Records()[a.name].posts==1)
 assert(count(b,"%[Bounty In%]  sheet rev %d+, 1 posts from First Lemon")==1)
@@ -115,7 +115,7 @@ assert(not a.Comm:Supports(l.name,"bounty") and not a.Comm:PeerCaps(l.name))
 -- new client goes by whisper, and to that client only.
 assert(not a.Comm:WhisperName(l.name) and a.Comm:WhisperName(b.name)=="Second-Lemon")
 A.SyncService:Publish("craftorder","ask",{},{target=l.name})
-assert(#packets==2 and packets[1][3]=="GUILD" and packets[2][1]=="EVRCrafts1")
+assert(#packets==2 and packets[1][3]=="GUILD" and packets[2][1]=="ZUGCrafts1")
 A.SyncService:Publish("craftorder","ask",{},{target=b.name})
 assert(#packets==3 and packets[3][3]=="WHISPER" and packets[3].to=="Second-Lemon")
 deliver()
@@ -123,7 +123,7 @@ deliver()
 -- A newer client's message: an unknown field is ignored, a newer format and an unknown area are
 -- dropped and logged.
 local function inject(to, message)
-    to.receive("EVRSync2", wire:EncodeForWoWAddonChannel(codec:Serialize(message)), "GUILD", b.name)
+    to.receive("ZUGSync2", wire:EncodeForWoWAddonChannel(codec:Serialize(message)), "GUILD", b.name)
 end
 inject(a,{v=2,g="7",d="bounty",a="hello",p=false,ver="0.11.0",future={1,2,3}})
 assert(count(a,"%[Bounty In%]  hello %(asks for revisions%) from Second Lemon")>=1)
@@ -140,7 +140,7 @@ online={a,b}
 now=now+a.Comm.LEGACY_FOR+1
 assert(not a.Comm:SendsLegacy())
 assert(not a:Post("Target Three",100,"","kos","Horde",""))
-assert(sentBy(a,"EVRSync2")==1 and sentBy(a,"EVRBounty1")==0)
+assert(sentBy(a,"ZUGSync2")==1 and sentBy(a,"ZUGBounty1")==0)
 deliver()
 assert(#b.Records()[a.name].posts==2)
 -- ...until it is heard again.
@@ -149,7 +149,7 @@ assert(not l:Post("Target Four",100,"","kos","Horde",""))
 deliver()
 assert(a.Comm:SendsLegacy())
 assert(not a:Post("Target Five",100,"","kos","Horde",""))
-assert(sentBy(a,"EVRBounty1")==1)
+assert(sentBy(a,"ZUGBounty1")==1)
 deliver()
 assert(#l.Records()[a.name].posts==3)
 print("Sync formats: old and new clients side by side, one read per message, capabilities, unknown fields and areas, and old-format copies stopping and resuming passed.")

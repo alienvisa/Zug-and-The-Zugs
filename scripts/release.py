@@ -1,4 +1,4 @@
-"""Calculate release versions and publish EVIL Rises for WoW Forever."""
+"""Calculate release versions and publish Zug and The Zugs for WoW Forever."""
 
 import argparse
 from contextlib import suppress
@@ -99,7 +99,7 @@ def next_tag(tags):
 
 
 def build_at_tag(tag, directory):
-    with tempfile.TemporaryDirectory(prefix="evil-rises-release-") as temp:
+    with tempfile.TemporaryDirectory(prefix="zug-and-the-zugs-release-") as temp:
         checkout = Path(temp) / "source"
         # BigWigs recognizes a standalone .git directory in the packaging checkout.
         git("clone", "--quiet", "--no-checkout", ".", str(checkout))
@@ -124,7 +124,7 @@ def prepare(github, directory):
         previous_assets = {
             asset["name"] for asset in previous["assets"] if asset["state"] == "uploaded"
         }
-        if not {f"EVILRises-{latest}.zip", METADATA, RECEIPT} <= previous_assets:
+        if not {f"ZugAndTheZugs-{latest}.zip", METADATA, RECEIPT} <= previous_assets:
             raise ValueError(f"Release {latest} is missing published assets")
 
     tag = latest if not previous or previous["draft"] else next_tag(tags)
@@ -133,7 +133,7 @@ def prepare(github, directory):
     directory.mkdir(parents=True, exist_ok=True)
     entry = releases.get(tag)
     release = GitHubRelease(github, entry) if entry else None
-    filename = f"EVILRises-{tag}.zip"
+    filename = f"ZugAndTheZugs-{tag}.zip"
     archive = release.download(filename, directory) if release else None
     if archive:
         package = validate_archive(archive, tag)
@@ -176,7 +176,7 @@ def publish(github, tag, release_id, directory, target):
     release = github.release(release_id)
     if release.tag != tag:
         raise ValueError(f"GitHub release {release_id} belongs to {release.tag}, expected {tag}")
-    archive = release.download(f"EVILRises-{tag}.zip", directory)
+    archive = release.download(f"ZugAndTheZugs-{tag}.zip", directory)
     metadata = release.download(METADATA, directory)
     if not archive or not metadata:
         raise ValueError("The draft must have the staged ZIP and release.json")
@@ -200,7 +200,7 @@ def publish(github, tag, release_id, directory, target):
         if summary:
             with Path(summary).open("a", encoding="utf-8") as stream:
                 stream.write(
-                    f"Published [EVIL Rises {tag}](https://github.com/{github.repository}/releases/tag/{tag})"
+                    f"Published [Zug and The Zugs {tag}](https://github.com/{github.repository}/releases/tag/{tag})"
                     f" and recorded CurseForge file {receipt['id']}.\n"
                     f"ZIP SHA-256: `{package.sha256}`\n"
                 )

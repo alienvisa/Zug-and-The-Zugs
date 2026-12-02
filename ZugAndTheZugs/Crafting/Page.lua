@@ -2,7 +2,7 @@ local _, addon = ...
 local craft = addon.Crafting
 local D, O = craft.ProfDirectory, craft.CraftOrders
 ----------------------------------------------------------------------
--- EVIL Rises - Crafting Orders page
+-- Zug and The Zugs - Crafting Orders page
 --
 -- Three tabs over one inset: Recipes (the guild's recipe book), Crafters (who has which
 -- profession) and Orders (mine, assigned to me, open to me). A row opens its detail in the
@@ -345,7 +345,7 @@ function craft.Build(page)
             tooltip = function(r)
                 GameTooltip:SetText(r.name)
                 GameTooltip:AddLine(D.DisplayName(r.line) .. (r.native and "" or ("  " .. (r.rank or "?") .. "/" .. (r.max or "?"))), 1, 1, 1)
-                GameTooltip:AddLine(r.native and "This member does not run EVIL Rises, so their recipes are not shared."
+                GameTooltip:AddLine(r.native and "This member does not run Zug and The Zugs, so their recipes are not shared."
                     or "Click to see their recipes.", 0.5, 0.8, 1, true)
             end
             emptyText = q ~= "" and "Nobody matches your search." or "Nobody has shared this profession yet."
@@ -497,7 +497,7 @@ function craft.Build(page)
     materials:SetPoint("TOPLEFT", 252, -12)
     caption("Tip", 0, -44)
     -- Named, because the template names its gold, silver and copper boxes after the frame.
-    local tipFrame, nativeMoney = make("Frame", form, "MoneyInputFrameTemplate", nil, "EVILRisesCraftTip")
+    local tipFrame, nativeMoney = make("Frame", form, "MoneyInputFrameTemplate", nil, "ZugAndTheZugsCraftTip")
     local tipBox
     if nativeMoney then
         tipFrame:SetPoint("TOPLEFT", 4, -60)
