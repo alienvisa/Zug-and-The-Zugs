@@ -95,3 +95,12 @@ upload history, including pending files, and the run's **release-files** artifac
   `curseforge-upload.json`. Rerun the job.
 - If you confirm CurseForge accepted no file, remove `curseforge-attempt.json`
   from the draft and rerun the job.
+
+### Parity with the sister addon
+
+Every hour and after each push to `main`, the Parity workflow looks for changes in the
+sister addon's repository. It translates the names and opens or updates one pull request.
+Versions stay independent. Approve the PR's CI run, then merge it with the
+`Parity-Source` lines intact. Conflicts, workflow changes, and unexplained differences
+are listed in an issue titled **Parity needs attention**. To refuse a change, add its full
+commit hash to `scripts/parity-skip.txt`.
