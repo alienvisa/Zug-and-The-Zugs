@@ -1,4 +1,5 @@
 # Zug and The Zugs
+[CurseForge](https://www.curseforge.com/wow/addons/zug-and-the-zugs/preview)
 
 Zug and The Zugs adds a guild Bounty Board to the standard Guild & Communities window in WoW Forever. Select the skull icon below the built-in tabs on the right, or type `/zug`.
 
@@ -19,12 +20,6 @@ Left-click a guildmate in the member list to open their native details card and 
 ## Install
 
 Extract the release ZIP into `World of Warcraft/_forever_/Interface/AddOns/` and reload the interface. When upgrading manually, replace the old `ZugAndTheZugs` addon folder. Existing saved variables can stay in place. Use `/zug version` to check the installed version.
-## Raid night and guild business
-
-- **Chat** opens guild chat. Members who can read officer chat get a second channel there. A filled gold roster crown marks the guild master, and a gold outline marks ranks with officer permissions.
-- **Guild** keeps the calendar, polls, and bulletin together. Under **Raids** you'll find sessions and attendance. Under **Loot** you'll find wishlists, standings, and loot history.
-- **Alliances** holds guild pacts, allied bulletins, and chat.
-- **Recruitment** and **Leadership** give officers tools for trials, ranks, officer notes, and the audit log. Available actions depend on guild permissions.
 
 Guildmates running Zug and The Zugs sync automatically at login, every 60 seconds, and when they open the guild window. If you missed a bounty or its withdrawal while offline, your board can catch up when the author is back online.
 
